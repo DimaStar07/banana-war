@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>БАНАНОВАЯ ВОЙНУШКА</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="boot"><span>ЗАГРУЖАЕМ БАНАНЫ…</span><i></i></div>
+
+<div id="hud" class="hidden">
+  <div id="hudTop">
+    <div class="stat"><b id="wave">0</b><s>волна</s></div>
+    <div class="stat big"><b id="score">0</b><s>очки</s></div>
+    <div class="stat"><b id="combo" class="hidden">x2</b><s>комбо</s></div>
+  </div>
+
+  <div id="feed"></div>
+
+  <div id="banner" class="hidden"><b>ВОЛНА 1</b><i>они уже близко</i></div>
+
+  <div id="crosshair"><span></span><em id="hitmark"></em></div>
+
+  <div id="dmg"></div>
+
+  <div id="hudBottom">
+    <div class="hp">
+      <div class="hp-bar"><i id="hpFill"></i></div>
+      <div class="hp-num"><b id="hpNum">100</b><s>HP</s></div>
+    </div>
+    <div class="weapon">
+      <div class="slots">
+        <div class="slot on" data-key="banana"><b>1</b><s>банан</s></div>
+        <div class="slot" data-key="dick"><b>2</b><s>член-пушка</s></div>
+        <div class="slot" data-key="sausage"><b>3</b><s>сосиска</s></div>
+      </div>
+      <div class="ammo"><b id="ammo">∞</b><s id="weaponName">БАНАН</s></div>
+    </div>
+  </div>
+</div>
+
+<div id="title" class="screen">
+  <div class="wrap">
+    <h1>БАНАНОВАЯ<br><span>ВОЙНУШКА</span></h1>
+    <p class="lede">Ты один, у тебя банан, член-пушка и сосиска-гранатомёт.<br>Из подвала лезут болванчики с дубинами. Не подпускай.</p>
+    <div class="keys">
+      <div><b>WASD</b><s>бегать</s></div>
+      <div><b>SHIFT</b><s>спринт</s></div>
+      <div><b>SPACE</b><s>прыжок</s></div>
+      <div><b>ЛКМ</b><s>стрелять</s></div>
+      <div><b>1 2 3</b><s>оружие</s></div>
+      <div><b>R</b><s>перезарядка</s></div>
+    </div>
+    <button id="startBtn">НАЧАТЬ МЯСО</button>
+    <p class="tag hidden" id="bestTag"></p>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="wrap small">
+    <h2>ПАУЗА</h2>
+    <p class="lede">Бананы ждут.</p>
+    <button id="resumeBtn">ПРОДОЛЖИТЬ</button>
+  </div>
+</div>
+
+<div id="dead" class="screen hidden">
+  <div class="wrap small">
+    <h2>ТЕБЯ ЗАБИЛИ</h2>
+    <p class="lede">Дубиной. Обидно.</p>
+    <div class="stats">
+      <div><b id="deadScore">0</b><s>очки</s></div>
+      <div><b id="deadWave">0</b><s>волна</s></div>
+      <div><b id="deadBest">0</b><s>рекорд</s></div>
+    </div>
+    <button id="retryBtn">ЕЩЁ РАЗ</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
